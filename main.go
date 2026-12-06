@@ -123,7 +123,7 @@ func checkNumber(input string) error {
 		return errors.New("ERROR_NOT_A_NUMBER")
 	}
 
-	if val < 0 {
+	if val <= 0 {
 		return errors.New("ERROR_IS_UNDER_THEN_0")
 	}
 
