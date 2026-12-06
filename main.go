@@ -32,15 +32,15 @@ func calcVal(inputVal string, sourceCurrency string, targetCurrency string) floa
 	case sourceCurrency == "USD" && targetCurrency == "EUR":
 		return inputValConverted * USDtoEUR
 	case sourceCurrency == "EUR" && targetCurrency == "USD":
-		return inputValConverted * USDtoEUR
+		return inputValConverted / USDtoEUR
 	case sourceCurrency == "USD" && targetCurrency == "RUB":
 		return inputValConverted * USDtoRUB
 	case sourceCurrency == "RUB" && targetCurrency == "USD":
-		return inputValConverted * USDtoRUB
+		return inputValConverted / USDtoRUB
 	case sourceCurrency == "EUR" && targetCurrency == "RUB":
 		return inputValConverted * EURtoRUB
 	case sourceCurrency == "RUB" && targetCurrency == "EUR":
-		return inputValConverted * EURtoRUB
+		return inputValConverted / EURtoRUB
 	default:
 		return 0
 	}
