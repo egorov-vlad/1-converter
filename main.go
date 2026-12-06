@@ -28,13 +28,23 @@ func calcVal(inputVal string, sourceCurrency string, targetCurrency string) floa
 
 	var inputValConverted, _ = strconv.ParseFloat(inputVal, 64)
 
-	if sourceCurrency == "USD" && targetCurrency == "EUR" {
+	switch {
+	case sourceCurrency == "USD" && targetCurrency == "EUR":
 		return inputValConverted * USDtoEUR
-	} else if sourceCurrency == "USD" && targetCurrency == "RUB" {
+	case sourceCurrency == "EUR" && targetCurrency == "USD":
+		return inputValConverted * USDtoEUR
+	case sourceCurrency == "USD" && targetCurrency == "RUB":
 		return inputValConverted * USDtoRUB
-	} else {
+	case sourceCurrency == "RUB" && targetCurrency == "USD":
+		return inputValConverted * USDtoRUB
+	case sourceCurrency == "EUR" && targetCurrency == "RUB":
 		return inputValConverted * EURtoRUB
+	case sourceCurrency == "RUB" && targetCurrency == "EUR":
+		return inputValConverted * EURtoRUB
+	default:
+		return 0
 	}
+
 }
 
 func availableCurrency() string {
@@ -76,6 +86,8 @@ func getUserInput(message string, valType string) string {
 				fmt.Println("Валюта совпадаю, выберите другую")
 			case "ERROR_NOT_A_NUMBER":
 				fmt.Println("Введите число")
+			case "ERROR_IS_UNDER_THEN_0":
+				fmt.Println("Число должно быть больше 0")
 			default:
 				fmt.Println(err.Error())
 			}
@@ -106,9 +118,13 @@ func checkNumber(input string) error {
 		return errors.New("ERROR_INVALID_INPUT")
 	}
 
-	var _, err = strconv.ParseFloat(input, 64)
+	var val, err = strconv.ParseFloat(input, 64)
 	if err != nil {
 		return errors.New("ERROR_NOT_A_NUMBER")
+	}
+
+	if val < 0 {
+		return errors.New("ERROR_IS_UNDER_THEN_0")
 	}
 
 	return nil
